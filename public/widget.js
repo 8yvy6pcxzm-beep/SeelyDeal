@@ -88,6 +88,11 @@
     ".ft button:hover:not(:disabled){transform:scale(1.05)}" +
     ".ft button:disabled{opacity:.4;cursor:default}" +
     "@media (max-width:480px){.panel{right:16px;left:16px;width:auto;bottom:88px}}" +
+    // iOS Safari 16px altındaki input'a odaklanınca sayfayı yakınlaştırıp
+    // kaydırıyor; dokunmatik cihazlarda input 16px olsun.
+    "@media (pointer:coarse),(max-width:480px){.ft input{font-size:16px}}" +
+    // sohbet listesinin sonuna gelince kaydırma arkadaki sayfaya geçmesin.
+    ".msgs{overscroll-behavior:contain}" +
     // ---- dark/neon tema (site-bazlı, host.dark) — leinDigital referanslı
     // koyu tema (#030305 zemin, mor #8B5CF6 / siyan #06B6D4 aksan) ile aynı dil.
     ":host(.dark) .fab{background:#0A0A0C;color:#06B6D4;border:1px solid rgba(255,255,255,.12);" +
@@ -236,7 +241,9 @@
       greeted = true;
       addMsg("bot", "Merhaba! Ben Seely, seelynow ajansının AI asistanıyım. Otomasyon ihtiyaçların hakkında soru sorabilir ya da direkt bir görüşme ayarlayabilirsin. Nasıl yardımcı olabilirim?");
     }
-    input.focus();
+    // Dokunmatik cihazda otomatik odaklanma klavyeyi hemen açıp sayfayı
+    // zıplatıyor; orada kullanıcı input'a kendisi dokunsun.
+    if (!window.matchMedia("(pointer:coarse)").matches) input.focus();
   }
 
   function closePanel() {
